@@ -171,7 +171,31 @@ export default async function TechnextRegisterPage({ searchParams }: { searchPar
                 </div>
               </div>
             </fieldset>
-            {editable && <SubmitButton pendingText="Submitting…">{b ? "Update booking" : "Submit booking"}</SubmitButton>}
+            {editable && (
+              <div className="space-y-4 pt-2">
+                <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="agree_terms"
+                    required={!b}
+                    defaultChecked={Boolean(b)}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-primary focus:ring-brand-primary cursor-pointer"
+                  />
+                  <span className="leading-snug">
+                    I confirm that the exhibit and organization details are accurate, and I agree to the{" "}
+                    <Link href="/terms" target="_blank" className="font-bold underline text-brand-primary hover:text-brand-accent">
+                      Terms &amp; Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy" target="_blank" className="font-bold underline text-brand-primary hover:text-brand-accent">
+                      Privacy Policy
+                    </Link>{" "}
+                    aligned across TechNext &apos;28, ic-ETITE&apos;28, and BOLT 3.0 at VIT Vellore. *
+                  </span>
+                </label>
+                <SubmitButton pendingText="Submitting…">{b ? "Update booking" : "Submit booking"}</SubmitButton>
+              </div>
+            )}
           </form>
           {b && b.status === "pending" && b.payment_status !== "paid" && (
             <form action={cancelTechnextBookingAction} className="mt-4 border-t border-slate-100 pt-4">

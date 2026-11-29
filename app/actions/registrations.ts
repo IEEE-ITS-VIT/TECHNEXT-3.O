@@ -36,6 +36,9 @@ export async function saveTechnextBookingAction(fd: FormData) {
     const stallPrice = priceNow(stall.price, stall.earlyPrice, settings.technext.earlyBird, pricedAt).amount ?? stall.price;
     const orgType = str(fd, "organization_type", 40);
     if (!ORG_TYPES.includes(orgType)) throw new PortalError("Choose an organisation type.");
+    if (!existing && !bool(fd, "agree_terms")) {
+      throw new PortalError("You must agree to the Terms & Conditions and Privacy Policy to submit a booking.");
+    }
     const email = str(fd, "email", 200).toLowerCase();
     if (!isEmail(email)) throw new PortalError("Enter a valid contact email.");
     const phone = str(fd, "phone", 20);

@@ -81,8 +81,12 @@ export default function SiteFooter({ links }: { links: { icetite: string; bolt: 
           <p className="mt-3 text-xs text-white/90">One account works on all three websites.</p>
         </div>
       </div>
-      <div className="border-t border-white/15 py-4 text-center text-xs text-white/90">
-        © {year} {SITE_NAME} · VIT Vellore
+      <div className="border-t border-white/15 py-4 text-center text-xs text-white/90 flex flex-wrap items-center justify-center gap-3">
+        <span>© {year} {SITE_NAME} · VIT Vellore</span>
+        <span className="text-white/30">|</span>
+        <Link href="/terms" className="hover:underline">Terms &amp; Conditions</Link>
+        <span className="text-white/30">·</span>
+        <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
       </div>
     </footer>
   );
