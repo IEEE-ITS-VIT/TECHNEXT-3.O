@@ -52,8 +52,14 @@ function prizes(fd: FormData, prefix: string): Prize[] {
 // Public pages read settings through a cached getter (getSettings has tag "settings");
 // revalidateTag immediately invalidates the cached settings with zero server lag.
 function refreshPublic() {
-  try { revalidateTag("settings"); } catch {}
-  try { revalidatePath("/", "page"); } catch {}
+  try {
+    revalidateTag("settings");
+  } catch {}
+  for (const p of ["/", "/terms", "/privacy", "/terms-and-conditions", "/privacy-policy"]) {
+    try {
+      revalidatePath(p);
+    } catch {}
+  }
 }
 
 export async function saveDatesAction(fd: FormData) {
@@ -422,5 +428,27 @@ export async function saveAppearanceAction(fd: FormData) {
     );
     revalidatePath("/", "layout");
     return "Appearance updated across the website.";
+  });
+}
+
+export async function saveLegalContentAction(fd: FormData) {
+  const admin = await requireAdmin(BACK);
+  await guarded(BACK + "#legal", async () => {
+    await saveSetting(
+      "legalContent",
+      {
+        termsHtml: str(fd, "terms_html", 100000),
+        privacyHtml: str(fd, "privacy_html", 100000),
+        termsUpdated:
+          str(fd, "terms_updated", 60) ||
+          new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }),
+        privacyUpdated:
+          str(fd, "privacy_updated", 60) ||
+          new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }),
+      },
+      admin.id
+    );
+    refreshPublic();
+    return "Terms & Conditions and Privacy Policy updated.";
   });
 }

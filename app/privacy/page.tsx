@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { ShieldCheck, Lock, Eye, Database, FileCheck, ArrowRight, HelpCircle } from "lucide-react";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = pageMetadata("/privacy", {
   title: "Privacy Policy | BOLT 3.0, ic-ETITE'28 & TechNext '28",
@@ -9,7 +10,42 @@ export const metadata: Metadata = pageMetadata("/privacy", {
     "Official Privacy Policy detailing data protection, photographic credential badging, cross-event profile synchronization, and secure data handling for BOLT 3.0, ic-ETITE'28, and TechNext '28 at VIT Vellore.",
 });
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { legalContent } = await getSettings();
+
+  if (legalContent?.privacyHtml && legalContent.privacyHtml.trim()) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-800">
+        <div className="bg-gradient-to-br from-[#001738] via-[#002147] to-[#0A3668] text-white py-14 sm:py-18 border-b border-white/10">
+          <div className="container-x max-w-5xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-wide uppercase text-brand-accent mb-4">
+              <Lock className="h-3.5 w-3.5" />
+              Data Protection, Privacy &amp; Credential Security
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-serif text-white">
+              Privacy Policy
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-white/80 max-w-3xl leading-relaxed">
+              Transparent disclosure of personal data collection, processing purposes, photographic badge management, and security safeguards across <strong>BOLT 3.0</strong>, <strong>ic-ETITE&apos;28</strong>, and <strong>TechNext &apos;28</strong>, in full compliance with the Digital Personal Data Protection (DPDP) Act of India and IEEE data privacy principles.
+            </p>
+            {legalContent.privacyUpdated && (
+              <div className="mt-6 text-xs text-white/60">
+                Last Updated: {legalContent.privacyUpdated} · Unified Institutional Policy
+              </div>
+            )}
+          </div>
+        </div>
+
+        <main className="container-x max-w-5xl py-12 sm:py-16">
+          <div
+            className="prose prose-slate max-w-none rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: legalContent.privacyHtml }}
+          />
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* ─── Hero Header ─── */}

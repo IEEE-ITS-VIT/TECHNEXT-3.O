@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { ShieldCheck, FileText, CheckCircle2, ArrowRight, HelpCircle } from "lucide-react";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = pageMetadata("/terms", {
   title: "Terms and Conditions | BOLT 3.0, ic-ETITE'28 & TechNext '28",
@@ -9,7 +10,42 @@ export const metadata: Metadata = pageMetadata("/terms", {
     "Official Terms and Conditions governing participation, hackathon regulations, and unified credentials across BOLT 3.0, ic-ETITE'28, and TechNext '28 at VIT Vellore.",
 });
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { legalContent } = await getSettings();
+
+  if (legalContent?.termsHtml && legalContent.termsHtml.trim()) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-800">
+        <div className="bg-gradient-to-br from-[#001738] via-[#002147] to-[#0A3668] text-white py-14 sm:py-18 border-b border-white/10">
+          <div className="container-x max-w-5xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-wide uppercase text-brand-accent mb-4">
+              <FileText className="h-3.5 w-3.5" />
+              Institutional Regulations &amp; Participation Guidelines
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-serif text-white">
+              Terms &amp; Conditions
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-white/80 max-w-3xl leading-relaxed">
+              Unified regulations governing hackathon participants, conference delegates, and industrial exhibitors across <strong>BOLT 3.0</strong>, <strong>ic-ETITE&apos;28</strong>, and <strong>TechNext &apos;28</strong>, organized by the IEEE Information Theory Society Student Chapter and the School of Computer Science Engineering and Information Systems (SCORE), Vellore Institute of Technology, Vellore.
+            </p>
+            {legalContent.termsUpdated && (
+              <div className="mt-6 text-xs text-white/60">
+                Last Updated: {legalContent.termsUpdated} · Applies across all 3 portals
+              </div>
+            )}
+          </div>
+        </div>
+
+        <main className="container-x max-w-5xl py-12 sm:py-16">
+          <div
+            className="prose prose-slate max-w-none rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: legalContent.termsHtml }}
+          />
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* ─── Hero Header ─── */}
